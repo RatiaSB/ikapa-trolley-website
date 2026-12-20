@@ -1,0 +1,65 @@
+name: Deploy website to Netlify
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: netlify-production-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        id: checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build public website files
+        id: build
+        run: node scripts/build-site.mjs
+
+      - name: Deploy to Netlify
+        id: netlify
+        uses: nwtgck/actions-netlify@v3.0.0
+        with:
+          publish-dir: ./dist
+          production-branch: main
+          production-deploy: true
+          deploy-message: GitHub Actions ${{ github.sha }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          enable-pull-request-comment: false
+          enable-commit-comment: false
+          enable-commit-status: false
+          enable-github-deployment: false
+          fails-without-credentials: true
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+
+      - name: Record deployment in Google Sheets
+        if: always() && steps.checkout.outcome == 'success'
+        env:
+          DEPLOY_STATUS: ${{ steps.netlify.outcome == 'success' && 'success' || 'failure' }}
+          DEPLOY_URL: ${{ steps.netlify.outputs.deploy-url }}
+          SITE_URL: https://ikapatrolleyservices.netlify.app
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_SHEETS_SPREADSHEET_ID: ${{ secrets.GOOGLE_SHEETS_SPREADSHEET_ID }}
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SERVER_URL: ${{ github.server_url }}
+        run: node scripts/update-deployment-sheet.mjs
+
+      - name: Preserve deployment failure status
+        if: always() && (steps.netlify.outcome == 'failure' || steps.build.outcome == 'failure')
+        run: exit 1
