@@ -14,7 +14,7 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   /* 2 – SHARED HEADER / FOOTER (one place to maintain) */
-  const brand = '<a class="brand" href="index.html"><img data-logo src="images/trolley.jpg" alt="Ikapa Trolley Services logo"><span><b>Ikapa Trolley Services</b><small>We Care</small></span></a>';
+  const brand = '<a class="brand" href="index.html"><img data-logo src="images/IKAPA Trolley Logo.png" alt="Ikapa Trolley Services logo"><span><b>Ikapa Trolley Services</b><small>We Care</small></span></a>';
   const hdr = $('#site-header');
   if (hdr) hdr.outerHTML = '<header class="hdr"><div class="wrap">' + brand +
     '<button class="burger" aria-expanded="false" aria-controls="nav">Menu</button><nav class="nav" id="nav" aria-label="Main">' +
