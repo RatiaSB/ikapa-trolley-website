@@ -27,7 +27,15 @@ ikapa-trolley-website/
 |   `-- style.css
 |-- images/
 |   |-- .gitkeep
-|   `-- trolley.jpg
+|   |-- hero.jpeg
+|   |-- IKAPA Trolley Logo.png
+|   |-- shopping-centre.jpeg
+|   |-- Trolley Maintenance.jpeg
+|   |-- trolley ver1.jpg
+|   |-- trolley.jpeg
+|   |-- WhatsApp Image 2026-12-20 at 14.22.49.jpeg
+|   |-- WhatsApp Image 2026-12-20 at 14.25.42.jpeg
+|   `-- WhatsApp Image 2026-12-20 at 14.25.43.jpeg
 |-- js/
 |   `-- script.js
 |-- scripts/
