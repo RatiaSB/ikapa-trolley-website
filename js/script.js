@@ -3,8 +3,8 @@
 (function () {
   'use strict';
   /* 1 – CONFIG: edit contact details here only */
-  const C = { name: 'Ikapa Trolley Services (Pty) Ltd', tel1: '071 691 2730', tel2: '079 846 1949',
-    wa: '27716912730', email: 'ikapaservices@gmail.com' };
+  const C = { name: 'Ikapa Trolley Services (Pty) Ltd', tel1: '066 166 1469', tel2: '',
+    wa: '27661661469', email: 'ikapaservices@gmail.com' };
   const SERVICES = ['Trolley maintenance and servicing', 'Trolley bay management', 'Trolley recovery and reclaiming',
     'Spray painting', 'Monthly trolley maintenance contract', 'Custom service package'];
   const NAV = [['index.html', 'Home'], ['about.html', 'About'], ['services.html', 'Services'], ['pricing.html', 'Pricing'], ['contact.html', 'Contact']];
@@ -20,13 +20,15 @@
     '<button class="burger" aria-expanded="false" aria-controls="nav">Menu</button><nav class="nav" id="nav" aria-label="Main">' +
     NAV.map(n => '<a href="' + n[0] + '"' + (n[0] === page ? ' aria-current="page"' : '') + '>' + n[1] + '</a>').join('') +
     '<a class="btn btn-lime" href="contact.html#quote">Request a Quote</a></nav></div></header>';
+  const contactPhones = [C.tel1, C.tel2].filter(Boolean)
+    .map(n => '<a href="' + tel(n) + '">' + n + '</a>').join(' / ');
   const ftr = $('#site-footer');
   if (ftr) ftr.outerHTML = '<footer class="ftr"><div class="wrap grid g4">' +
     '<div>' + brand + '<p style="margin-top:1rem">Professional retail trolley maintenance, recovery and servicing in Cape Town.</p><a class="btn btn-wa" href="' + wa() + '">WhatsApp us</a></div>' +
     '<div><h3>Quick links</h3><ul>' + NAV.map(n => '<li><a href="' + n[0] + '">' + n[1] + '</a></li>').join('') + '</ul></div>' +
     '<div><h3>Services</h3><ul>' + SERVICES.slice(0, 4).map(s => '<li><a href="services.html">' + s + '</a></li>').join('') + '</ul></div>' +
-    '<div><h3>Contact</h3><address style="font-style:normal">36 Jerome Avenue, Mandalay,<br>Mitchells Plain, Cape Town<br><a href="' + tel(C.tel1) + '">' + C.tel1 + '</a> / <a href="' + tel(C.tel2) + '">' + C.tel2 +
-    '</a><br><a href="mailto:' + C.email + '">' + C.email + '</a></address></div></div>' +
+    '<div><h3>Contact</h3><address style="font-style:normal">36 Jerome Avenue, Mandalay,<br>Mitchells Plain, Cape Town<br>' + contactPhones +
+    '<br><a href="mailto:' + C.email + '">' + C.email + '</a></address></div></div>' +
     '<div class="wrap copy">&copy; ' + new Date().getFullYear() + ' ' + C.name + '. All rights reserved. We Care.</div></footer>';
 
   /* 3 – UI HELPERS */
